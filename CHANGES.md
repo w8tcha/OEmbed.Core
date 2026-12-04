@@ -1,6 +1,11 @@
 Changelog
 ====================
 
+# OEmbed.Core v2.1.0
+* Uses System.Text.Json instead of Newtonsoft.Json (no more Newtonsoft.Json dependency)
+* Response properties now carry System.Text.Json attributes ([JsonPropertyName]) instead of Newtonsoft.Json [JsonProperty]
+* Numbers sent as strings (and the other way round) are still accepted, as before
+
 # OEmbed.Core v2.0.7
 * Fixed Twitch clip embeds (now uses clips.twitch.tv/embed)
 * Response.Render() now HTML-encodes photo/link values and ignores non-http(s) URLs

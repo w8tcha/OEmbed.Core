@@ -181,6 +181,59 @@ public class OEmbedTests
     }
 
     [Test]
+    public async Task EmbedAsync_EndpointProvider_ReadsNumericSizes()
+    {
+        // shape of a real YouTube answer: width/height are numbers although Response has them as strings
+        const string Json = """
+                            {"title":"Video","author_name":"A","author_url":"https://www.youtube.com/@a","type":"video",
+                             "height":113,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https://www.youtube.com/",
+                             "thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https://i.ytimg.com/vi/x/hqdefault.jpg",
+                             "html":"<iframe width=\"200\" height=\"113\"></iframe>"}
+                            """;
+        var handler = FakeHttpMessageHandler.Json(Json);
+
+        var actual = await new OEmbed(new Options { EnableCache = false }, handler).EmbedAsync(UniqueSpotifyUrl());
+
+        actual.Width.Should().Be("200");
+        actual.Height.Should().Be("113");
+        actual.ThumbnailWidth.Should().Be(480);
+        actual.ThumbnailHeight.Should().Be(360);
+        actual.Html.Should().Be("<iframe width=\"200\" height=\"113\"></iframe>");
+    }
+
+    [Test]
+    public async Task EmbedAsync_EndpointProvider_AcceptsLooseJson()
+    {
+        const string Json = """
+                            {
+                              // comment
+                              "Type": "rich",
+                              "HTML": "<iframe></iframe>",
+                              "thumbnail_width": "320",
+                            }
+                            """;
+        var handler = FakeHttpMessageHandler.Json(Json);
+
+        var actual = await new OEmbed(new Options { EnableCache = false }, handler).EmbedAsync(UniqueSpotifyUrl());
+
+        actual.Type.Should().Be(ResponseType.Rich);
+        actual.Html.Should().Be("<iframe></iframe>");
+        actual.ThumbnailWidth.Should().Be(320);
+    }
+
+    [TestCase("null")]
+    [TestCase("   ")]
+    [TestCase("[]")]
+    [TestCase("\"text\"")]
+    [TestCase("""{"thumbnail_width":"wide"}""")]
+    public async Task EmbedAsync_UnusableJson_ReturnsNull(string body)
+    {
+        var handler = FakeHttpMessageHandler.Json(body);
+
+        (await new OEmbed(new Options { EnableCache = false }, handler).EmbedAsync(UniqueSpotifyUrl())).Should().BeNull();
+    }
+
+    [Test]
     public async Task EmbedAsync_EndpointProvider_SendsEncodedUrlAndUserAgent()
     {
         var handler = FakeHttpMessageHandler.Json(SpotifyJson);

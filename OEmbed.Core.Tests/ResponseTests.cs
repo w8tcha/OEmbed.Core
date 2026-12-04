@@ -1,6 +1,6 @@
 ﻿namespace OEmbed.Core.Tests;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 public class ResponseTests
 {
@@ -120,7 +120,7 @@ public class ResponseTests
                             }
                             """;
 
-        var response = JsonConvert.DeserializeObject<Response>(Json);
+        var response = JsonSerializer.Deserialize<Response>(Json);
 
         response.Should().BeEquivalentTo(new Response
         {
@@ -140,5 +140,73 @@ public class ResponseTests
             Width = "640",
             Height = "480"
         });
+    }
+
+    [Test]
+    public void Deserialize_NumbersForStringFields_AreReadAsStrings()
+    {
+        const string Json = """
+                            {"type":"video","version":1.0,"cache_age":3600,"width":640,"height":360.5}
+                            """;
+
+        var response = JsonSerializer.Deserialize<Response>(Json);
+
+        response.Version.Should().Be("1");
+        response.CacheAge.Should().Be("3600");
+        response.Width.Should().Be("640");
+        response.Height.Should().Be("360.5");
+    }
+
+    [Test]
+    public void Deserialize_BooleanForStringField_IsReadAsString()
+    {
+        JsonSerializer.Deserialize<Response>("""{"title":true}""").Title.Should().Be("True");
+    }
+
+    [TestCase("480", 480)]
+    [TestCase("480.0", 480)]
+    [TestCase("\"480\"", 480)]
+    [TestCase("\"480.0\"", 480)]
+    [TestCase("\"\"", 0)]
+    [TestCase("null", 0)]
+    public void Deserialize_ThumbnailSizes_AreLenient(string value, int expected)
+    {
+        var response = JsonSerializer.Deserialize<Response>(
+            $$"""{"thumbnail_width":{{value}},"thumbnail_height":{{value}}}""");
+
+        response.ThumbnailWidth.Should().Be(expected);
+        response.ThumbnailHeight.Should().Be(expected);
+    }
+
+    [Test]
+    public void Deserialize_NullStringFields_StayNull()
+    {
+        var response = JsonSerializer.Deserialize<Response>("""{"title":null,"width":null}""");
+
+        response.Title.Should().BeNull();
+        response.Width.Should().BeNull();
+    }
+
+    [TestCase("""{"thumbnail_width":"wide"}""")]
+    [TestCase("""{"thumbnail_width":1e12}""")]
+    [TestCase("""{"thumbnail_width":[1]}""")]
+    [TestCase("""{"title":{"text":"T"}}""")]
+    [TestCase("""{"width":[640]}""")]
+    public void Deserialize_UnusableValues_Throw(string json)
+    {
+        var act = () => JsonSerializer.Deserialize<Response>(json);
+
+        act.Should().Throw<JsonException>();
+    }
+
+    [Test]
+    public void Serialize_UsesOEmbedFieldNames()
+    {
+        var json = JsonSerializer.Serialize(new Response { Type = "photo", Width = "640", ThumbnailWidth = 480 });
+
+        json.Should().Contain("\"type\":\"photo\"")
+            .And.Contain("\"width\":\"640\"")
+            .And.Contain("\"thumbnail_width\":480")
+            .And.Contain("\"title\":null");
     }
 }

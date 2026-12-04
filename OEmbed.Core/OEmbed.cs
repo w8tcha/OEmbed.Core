@@ -13,10 +13,9 @@ using System.Net.Http;
 using System.Diagnostics.CodeAnalysis;
 #endif
 using System.Runtime.Caching;
+using System.Text.Json;
 
 using global::OEmbed.Core.Interfaces;
-
-using Newtonsoft.Json;
 
 /// <summary>
 /// Class OEmbed.
@@ -84,6 +83,27 @@ public class OEmbed : IOEmbed
     private readonly Options _options;
 
     private static readonly MemoryCache Cache = MemoryCache.Default;
+
+    /// <summary>
+    /// Provider responses are not always strict JSON: property names in a different case,
+    /// comments and trailing commas are accepted (as before with Newtonsoft.Json).
+    /// </summary>
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true
+    };
+
+    /// <summary>
+    /// Reads the oEmbed JSON of a provider.
+    /// </summary>
+    /// <param name="content">The JSON.</param>
+    /// <returns>The response, or <c>null</c> if the content is empty.</returns>
+    internal static Response ParseResponse(string content)
+    {
+        return string.IsNullOrWhiteSpace(content) ? null : JsonSerializer.Deserialize<Response>(content, JsonOptions);
+    }
 
     /// <summary>
     /// Gets or sets the providers.
@@ -209,7 +229,7 @@ public class OEmbed : IOEmbed
 
             var content = streamReader.ReadToEnd();
 
-            var response = JsonConvert.DeserializeObject<Response>(content);
+            var response = ParseResponse(content);
 
             if (this._options.EnableCache && response is not null)
             {
@@ -240,7 +260,7 @@ public class OEmbed : IOEmbed
         {
             var content = await this._httpClient.GetStringAsync(endpoint);
 
-            var response = JsonConvert.DeserializeObject<Response>(content);
+            var response = ParseResponse(content);
 
             if (this._options.EnableCache && response is not null)
             {
