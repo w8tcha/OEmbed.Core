@@ -1,4 +1,4 @@
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
 namespace OEmbed.Core.Tests.Helpers;
 
 using System.Net;

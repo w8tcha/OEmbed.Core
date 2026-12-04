@@ -21,7 +21,7 @@ public class GettyImagesTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
    [TestCase("http://gty.im/74917285")]
     public async Task EmbedAsyncTest(string url)

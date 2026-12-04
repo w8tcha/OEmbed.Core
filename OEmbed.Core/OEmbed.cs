@@ -8,7 +8,7 @@ using System.IO;
 
 using System.Net;
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
 using System.Net.Http;
 using System.Diagnostics.CodeAnalysis;
 #endif
@@ -54,7 +54,7 @@ public class OEmbed : IOEmbed
     private static readonly string _userAgent = BuildUserAgent();
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     // Shared for the lifetime of the process, matching the officially recommended HttpClient usage pattern -
     // avoids one HttpClient (and its own socket pool) being created per OEmbed instance/DI scope and never disposed.
     private static readonly HttpClient SharedHttpClient = CreateHttpClient(null);
@@ -162,7 +162,7 @@ public class OEmbed : IOEmbed
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     /// <summary>
     /// Embeds the specified URL.
     /// </summary>
@@ -245,7 +245,7 @@ public class OEmbed : IOEmbed
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     /// <summary>
     /// Get the oEmbed JSON
     /// </summary>

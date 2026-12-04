@@ -34,7 +34,7 @@ public class GiphyTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
     
    [TestCase("https://giphy.com/gifs/confused-iu-looking-up-l2YWwjl8T5tdGiaf6")]

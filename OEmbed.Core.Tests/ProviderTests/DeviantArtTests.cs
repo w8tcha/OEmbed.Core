@@ -22,7 +22,7 @@ public class DeviantArtTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
     [Ignore("Ignore because it throws sometimes a 403")]
     [TestCase("https://www.deviantart.com/wlop/art/Sunshine2-905829772")]

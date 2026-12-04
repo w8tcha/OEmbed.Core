@@ -22,7 +22,7 @@ public class IssuuTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
    [Ignore("Ignore because it throws sometimes a 403")]
    [TestCase("https://issuu.com/nationalgeographicexpeditions/docs/23907_feb_journeys_catalog_-_high_res")]

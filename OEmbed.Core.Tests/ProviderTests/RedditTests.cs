@@ -24,7 +24,7 @@ public class RedditTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
     
    [TestCase("https://www.reddit.com/r/Showerthoughts/comments/2safxv/we_should_start_keeping_giraffes_a_secret_from/cno7zic")]

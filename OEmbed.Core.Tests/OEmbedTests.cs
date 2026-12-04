@@ -1,6 +1,6 @@
 namespace OEmbed.Core.Tests;
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
 using System.Net;
 using System.Net.Http;
 #endif
@@ -115,7 +115,7 @@ public class OEmbedTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [TestCase("testing")]
     [TestCase("")]
     [TestCase(null)]

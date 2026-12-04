@@ -21,7 +21,7 @@ public class SketchfabTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
    [TestCase("https://sketchfab.com/3d-models/99bfe75ebd734fa3832a63e02e2cacf7")]
     public async Task EmbedAsyncTest(string url)

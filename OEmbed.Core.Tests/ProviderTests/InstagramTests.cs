@@ -31,7 +31,7 @@ public class InstagramTests : IProviderTests
 
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     
    [TestCase("https://www.instagram.com/dlwlrma/")]
    [TestCase("https://www.instagram.com/p/1XSKgBAGz-/")]

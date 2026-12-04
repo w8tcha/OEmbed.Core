@@ -31,7 +31,7 @@ public class FacebookTests : IProviderTests
 
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     
    [TestCase("https://www.facebook.com/iu.loen/posts/501755841318628")]
    [TestCase("https://www.facebook.com/iu.loen/photos/281842976643250")]

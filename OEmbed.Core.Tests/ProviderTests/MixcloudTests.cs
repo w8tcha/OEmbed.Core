@@ -21,7 +21,7 @@ public class MixcloudTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
    [TestCase("https://www.mixcloud.com/spartacus/party-time/")]
     public async Task EmbedAsyncTest(string url)

@@ -27,7 +27,7 @@ public class CloudflareStreamTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     
    [TestCase("https://customer-aw5py76sw8wyqzmh.cloudflarestream.com/2463f6d3e06fa29710a337f5f5389fd8/")]
     public async Task EmbedAsyncTest(string url)

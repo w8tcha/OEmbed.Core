@@ -21,7 +21,7 @@ public class SpeakerDeckTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
    [TestCase("https://speakerdeck.com/jnunemaker/atom")]
     public async Task EmbedAsyncTest(string url)

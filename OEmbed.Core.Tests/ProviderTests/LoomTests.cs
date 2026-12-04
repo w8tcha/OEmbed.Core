@@ -21,7 +21,7 @@ public class LoomTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
    [TestCase("https://www.loom.com/share/43d05f362f734614a2e81b4694a3a523")]
     public async Task EmbedAsyncTest(string url)

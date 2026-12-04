@@ -27,7 +27,7 @@ public class TwitterTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
     
    [TestCase("https://x.com/SpaceX/status/1732824684683784516")]

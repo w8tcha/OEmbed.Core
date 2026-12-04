@@ -23,7 +23,7 @@ public class FlickrTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [Category("Integration")]
     
    [TestCase("https://flickr.com/photos/josbuurmansphotography/50553575881")]

@@ -26,7 +26,7 @@ public class TwitchTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     
    [TestCase("https://www.twitch.tv/therealknossi")]
    [TestCase("https://www.twitch.tv/videos/2141265767")]

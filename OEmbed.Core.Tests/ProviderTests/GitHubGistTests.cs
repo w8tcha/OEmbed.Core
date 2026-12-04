@@ -23,7 +23,7 @@ public class GitHubGistTests : IProviderTests
     }
 #endif
 
-#if NET9_0_OR_GREATER
+#if NET10_0_OR_GREATER
     
    [TestCase("https://gist.github.com/skabber/54099")]
     public async Task EmbedAsyncTest(string url)
