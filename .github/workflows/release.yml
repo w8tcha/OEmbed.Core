@@ -10,7 +10,8 @@ on:
 
 jobs:
   release:
-    if: github.event.workflow_run.conclusion == 'success'
+    # only after a successful build of a push to master (not of a pull request from a branch named master)
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: windows-latest
 
     permissions:
@@ -18,8 +19,10 @@ jobs:
       id-token: write
 
     steps:
+      # the commit the build workflow tested, not whatever master points to by now
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
       - name: Setup .NET Core SDK
@@ -63,10 +66,11 @@ jobs:
       - name: Push to NuGet.org
         if: steps.check_tag.outputs.exists == 'false'
         shell: bash
-        run: dotnet nuget push artifacts/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+        # --skip-duplicate: a re-run after a failed GitHub release step must not fail on the package that is already on NuGet
+        run: dotnet nuget push artifacts/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Build release notes from commits
-        if: steps.version.outputs.should_release == 'true'
+        if: steps.check_tag.outputs.exists == 'false'
         shell: pwsh
         run: |
           # Commits since the last release tag (tags are fetched, checkout uses fetch-depth: 0)
@@ -91,4 +95,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v${{ steps.version.outputs.version }}" artifacts/*.nupkg --title "v${{ steps.version.outputs.version }}" --notes-file release-notes.md --generate-notes
+        run: gh release create "v${{ steps.version.outputs.version }}" artifacts/*.nupkg --target "${{ github.event.workflow_run.head_sha }}" --title "v${{ steps.version.outputs.version }}" --notes-file release-notes.md --generate-notes
